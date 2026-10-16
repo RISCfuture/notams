@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/ingest.ts", "src/scripts/*.ts"],
   "project": ["src/**/*.ts"],
-  "ignoreDependencies": ["pino-pretty"],
+  "ignoreDependencies": ["pino-pretty", "@typescript/native"],
   "vitest": {
     "entry": ["tests/**/*.test.ts"],
     "config": ["vitest.config.ts"]

@@ -141,7 +141,7 @@ async function waitFor(
 }
 
 describe('NMS Ingestion E2E', () => {
-  beforeAll(async () => {
+  beforeEach(async () => {
     const port = await createMockNMSServer()
     process.env.NMS_BASE_URL = `http://localhost:${port}`
     process.env.NMS_CLIENT_ID = 'test-client-id'
@@ -150,23 +150,20 @@ describe('NMS Ingestion E2E', () => {
     process.env.NMS_POLL_INTERVAL_MS = '300000'
   })
 
-  afterAll(async () => {
-    await new Promise<void>((resolve) => {
-      mockServer.close(() => {
-        resolve()
-      })
-    })
-    delete process.env.NMS_BASE_URL
-    delete process.env.NMS_CLIENT_ID
-    delete process.env.NMS_CLIENT_SECRET
-    delete process.env.NMS_POLL_INTERVAL_MS
-  })
-
-  afterEach(() => {
+  afterEach(async () => {
     if (service) {
       service.stop()
       service = null
     }
+    await new Promise<void>((resolve) =>
+      mockServer.close(() => {
+        resolve()
+      }),
+    )
+    delete process.env.NMS_BASE_URL
+    delete process.env.NMS_CLIENT_ID
+    delete process.env.NMS_CLIENT_SECRET
+    delete process.env.NMS_POLL_INTERVAL_MS
     authCallCount = 0
     pollCallCount = 0
     initialLoadCallCount = 0
