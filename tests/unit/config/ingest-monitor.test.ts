@@ -36,7 +36,7 @@ describe('reportIngestHeartbeat', () => {
     const [checkIn, monitorConfig] = spy.mock.calls[0]
     expect(checkIn).toEqual({ monitorSlug: INGEST_MONITOR_SLUG, status: 'ok' })
     expect(monitorConfig?.schedule).toEqual({ type: 'interval', value: 5, unit: 'minute' })
-    expect(monitorConfig?.checkinMargin).toBe(5)
+    expect(monitorConfig?.checkinMargin).toBe(7)
     expect(monitorConfig?.maxRuntime).toBeUndefined()
   })
 })

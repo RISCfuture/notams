@@ -19,8 +19,11 @@ export function reportIngestHeartbeat(pollIntervalMs: number): void {
     { monitorSlug: INGEST_MONITOR_SLUG, status: 'ok' },
     {
       schedule: { type: 'interval', value: intervalMinutes, unit: 'minute' },
-      // Tolerate one fully missed cycle before alerting.
-      checkinMargin: intervalMinutes,
+      // Tolerate one lost heartbeat before alerting. Sentry truncates each check-in to
+      // the minute and each poll starts a full interval after the previous one
+      // finishes, so the heartbeat after a lost one arrives up to about a minute
+      // later than a one-interval margin allows.
+      checkinMargin: intervalMinutes + 2,
       timezone: 'Etc/UTC',
     },
   )
