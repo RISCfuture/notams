@@ -32,11 +32,11 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@sentry/node": "^11.10.0",
+    "@sentry/node": "^11.22.0",
     "compression": "^1.8.2",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "fast-xml-parser": "^5.11.2",
+    "fast-xml-parser": "^5.12.1",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "pino-pretty": "^13.2.0",
@@ -52,21 +52,21 @@
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/coverage-v8": "^5.0.5",
-    "eslint": "^10.14.0",
-    "globals": "^17.13.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "jiti": "^2.7.0",
-    "knip": "^6.44.1",
-    "oxlint": "^1.90.0",
-    "prettier": "^3.9.10",
-    "supertest": "^7.3.1",
+    "knip": "^6.49.0",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.72.1",
-    "vitest": "^5.0.5"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=26.13.0"
+    "node": ">=26.14.0"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.25.1"
 }
